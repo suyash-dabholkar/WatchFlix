@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<!--
+  Portfolio of Suyash | 24BCE2189
+  BCSE203E - Web Programming
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suyash | Portfolio - 24BCE2189</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* === Portfolio Styles by Suyash 24BCE2189 === */
+    :root {
+      --bg: #06060b;
+      --bg2: #0e0e18;
+      --bg3: #16162a;
+      --text: #f0f0f5;
+      --text2: #8888a0;
+      --text3: #55556a;
+      --red: #e63946;
+      --purple: #9b5de5;
+      --gold: #ffd166;
+      --green: #06d6a0;
+      --blue: #118ab2;
+      --grad: linear-gradient(135deg, #e63946 0%, #9b5de5 100%);
+      --font: 'Outfit', sans-serif;
+      --mono: 'Space Mono', monospace;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    /* Nav */
+    .pnav-suyash-24BCE2189 {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(6,6,11,0.85); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      padding: 0 2rem; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .pnav-logo { font-size: 1.3rem; font-weight: 800; background: var(--grad); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .pnav-links { display: flex; gap: 8px; }
+    .pnav-links a {
+      padding: 6px 16px; border-radius: 50px; font-size: 0.82rem; font-weight: 500;
+      color: var(--text2); text-decoration: none; transition: all 0.3s ease;
+    }
+    .pnav-links a:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+    .pnav-back {
+      padding: 6px 16px; border-radius: 50px; font-size: 0.82rem; font-weight: 600;
+      color: var(--red); background: rgba(230,57,70,0.1); border: 1px solid rgba(230,57,70,0.2);
+      text-decoration: none; transition: all 0.3s ease;
+    }
+    .pnav-back:hover { background: rgba(230,57,70,0.2); }
+
+    /* Hero */
+    .phero-suyash {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 6rem 2rem 4rem; position: relative; text-align: center;
+    }
+    .phero-suyash::before {
+      content: ''; position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(230,57,70,0.08) 0%, rgba(155,93,229,0.04) 50%, transparent 70%);
+      pointer-events: none;
+    }
+    .phero-content { position: relative; z-index: 2; max-width: 700px; }
+    .phero-badge {
+      display: inline-flex; gap: 8px; padding: 6px 16px; margin-bottom: 1.5rem;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 50px; font-size: 0.75rem; font-weight: 600; color: var(--text2);
+      letter-spacing: 1.5px; text-transform: uppercase; font-family: var(--mono);
+    }
+    .phero-name {
+      font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 900; letter-spacing: -3px;
+      line-height: 1; margin-bottom: 1.2rem;
+    }
+    .phero-name span { background: var(--grad); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .phero-sub { font-size: 1.15rem; color: var(--text2); max-width: 500px; margin: 0 auto 2rem; line-height: 1.7; font-weight: 300; }
+    .phero-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .phero-btn {
+      padding: 12px 28px; border-radius: 50px; font-size: 0.88rem; font-weight: 600;
+      text-decoration: none; transition: all 0.3s ease; font-family: var(--font);
+      display: flex; align-items: center; gap: 8px; border: none; cursor: pointer;
+    }
+    .phero-btn-primary { background: var(--red); color: white; }
+    .phero-btn-primary:hover { background: #ff4757; transform: translateY(-2px); }
+    .phero-btn-ghost { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.12); }
+    .phero-btn-ghost:hover { border-color: rgba(255,255,255,0.3); }
+    .scroll-indicator {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      font-size: 0.75rem; color: var(--text3); display: flex; flex-direction: column; align-items: center; gap: 8px;
+      letter-spacing: 2px; text-transform: uppercase; font-family: var(--mono);
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+    /* Section */
+    .psection { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .psection-label {
+      font-size: 0.75rem; font-weight: 700; color: var(--red); letter-spacing: 2px;
+      text-transform: uppercase; font-family: var(--mono); margin-bottom: 12px;
+    }
+    .psection-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 2.5rem; }
+
+    /* About */
+    .about-grid-24BCE2189 { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .about-text { font-size: 1rem; color: var(--text2); line-height: 1.8; }
+    .about-text p { margin-bottom: 1rem; }
+    .about-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .about-info-item {
+      background: var(--bg2); border: 1px solid rgba(255,255,255,0.04); border-radius: 12px; padding: 16px;
+    }
+    .about-info-label { font-size: 0.72rem; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; font-family: var(--mono); margin-bottom: 4px; }
+    .about-info-value { font-size: 0.95rem; font-weight: 600; }
+
+    /* Skills */
+    .skills-grid-suyash { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+    .skill-tag-24BCE2189 {
+      background: var(--bg2); border: 1px solid rgba(255,255,255,0.04); border-radius: 12px;
+      padding: 16px; text-align: center; transition: all 0.3s ease;
+    }
+    .skill-tag-24BCE2189:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-3px); }
+    .skill-icon { font-size: 1.5rem; margin-bottom: 8px; }
+    .skill-name { font-size: 0.82rem; font-weight: 600; }
+
+    /* Projects */
+    .projects-grid-24BCE2189 { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+    .project-card-suyash {
+      background: var(--bg2); border: 1px solid rgba(255,255,255,0.04); border-radius: 16px;
+      padding: 28px; transition: all 0.3s ease; position: relative; overflow: hidden;
+    }
+    .project-card-suyash:hover { border-color: rgba(255,255,255,0.1); transform: translateY(-4px); }
+    .project-card-suyash::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--grad); opacity: 0; transition: opacity 0.3s ease;
+    }
+    .project-card-suyash:hover::before { opacity: 1; }
+    .project-emoji { font-size: 2rem; margin-bottom: 16px; }
+    .project-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+    .project-desc { font-size: 0.88rem; color: var(--text2); line-height: 1.6; margin-bottom: 16px; }
+    .project-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .project-tag {
+      padding: 3px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 600;
+      background: rgba(155,93,229,0.1); color: var(--purple); border: 1px solid rgba(155,93,229,0.15);
+    }
+
+    /* Contact */
+    .contact-grid-suyash { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .contact-card-24BCE2189 {
+      background: var(--bg2); border: 1px solid rgba(255,255,255,0.04); border-radius: 12px;
+      padding: 24px; display: flex; align-items: center; gap: 16px;
+      transition: all 0.3s ease; text-decoration: none; color: var(--text);
+    }
+    .contact-card-24BCE2189:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-2px); }
+    .contact-icon {
+      width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+    }
+    .contact-label { font-size: 0.75rem; color: var(--text3); margin-bottom: 2px; }
+    .contact-value { font-size: 0.92rem; font-weight: 600; }
+
+    /* Footer */
+    .pfooter-suyash {
+      text-align: center; padding: 3rem 2rem; border-top: 1px solid rgba(255,255,255,0.04);
+      margin-top: 2rem;
+    }
+    .pfooter-text { font-size: 0.8rem; color: var(--text3); }
+    .pfooter-reg { font-family: var(--mono); font-size: 0.72rem; color: var(--text3); margin-top: 6px; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .about-grid-24BCE2189 { grid-template-columns: 1fr; }
+      .projects-grid-24BCE2189 { grid-template-columns: 1fr; }
+      .phero-name { letter-spacing: -1.5px; }
+    }
+
+    /* Fade-in animation */
+    .fade-in { opacity: 0; transform: translateY(20px); animation: fadeUp 0.6s ease forwards; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .fade-in:nth-child(2) { animation-delay: 0.1s; }
+    .fade-in:nth-child(3) { animation-delay: 0.2s; }
+    .fade-in:nth-child(4) { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+  <!--
+    Name: Suyash
+    Registration No: 24BCE2189
+    Course Code: BCSE203E
+    Course Title: Web Programming
+    Slot: L1+L2+L29+L30
+  -->
+
+  <!-- Navigation -->
+  <nav class="pnav-suyash-24BCE2189">
+    <div class="pnav-logo">Suyash.</div>
+    <div class="pnav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="ass6.html" class="pnav-back">← WatchFlix</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="phero-suyash" id="home">
+    <div class="phero-content">
+      <div class="phero-badge">👋 Hello, I'm</div>
+      <h1 class="phero-name"><span>Suyash</span></h1>
+      <p class="phero-sub">
+        B.Tech student at VIT Vellore passionate about building clean, functional web experiences and solving real-world problems with code.
+      </p>
+      <div class="phero-links">
+        <a href="#projects" class="phero-btn phero-btn-primary">View Projects</a>
+        <a href="#contact" class="phero-btn phero-btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      scroll<br>↓
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="psection" id="about">
+    <div class="psection-label">About Me</div>
+    <h2 class="psection-title">Who I Am</h2>
+    <div class="about-grid-24BCE2189">
+      <div class="about-text">
+        <p>I'm a second-year B.Tech Information Technology student at VIT Vellore (Reg No: <strong>24BCE2189</strong>). I enjoy learning new technologies and building projects that solve real problems.</p>
+        <p>I'm currently exploring web development with React, and I love working on creative side projects that push me to learn something new every day.</p>
+        <p>When I'm not coding, you'll find me watching anime, exploring new movies, or working on hackathon ideas with friends.</p>
+      </div>
+      <div class="about-info-grid">
+        <div class="about-info-item">
+          <div class="about-info-label">Name</div>
+          <div class="about-info-value">Suyash</div>
+        </div>
+        <div class="about-info-item">
+          <div class="about-info-label">Reg No</div>
+          <div class="about-info-value">24BCE2189</div>
+        </div>
+        <div class="about-info-item">
+          <div class="about-info-label">University</div>
+          <div class="about-info-value">VIT Vellore</div>
+        </div>
+        <div class="about-info-item">
+          <div class="about-info-label">Program</div>
+          <div class="about-info-value">B.Tech IT</div>
+        </div>
+        <div class="about-info-item">
+          <div class="about-info-label">Year</div>
+          <div class="about-info-value">2nd Year</div>
+        </div>
+        <div class="about-info-item">
+          <div class="about-info-label">Semester</div>
+          <div class="about-info-value">Winter 25-26</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="psection" id="skills">
+    <div class="psection-label">Skills</div>
+    <h2 class="psection-title">What I Work With</h2>
+    <div class="skills-grid-suyash">
+      <div class="skill-tag-24BCE2189 fade-in"><div class="skill-icon">🌐</div><div class="skill-name">HTML5</div></div>
+      <div class="skill-tag-24BCE2189 fade-in"><div class="skill-icon">🎨</div><div class="skill-name">CSS3</div></div>
+      <div class="skill-tag-24BCE2189 fade-in"><div class="skill-icon">⚡</div><div class="skill-name">JavaScript</div></div>
+      <div class="skill-tag-24BCE2189 fade-in"><div class="skill-icon">⚛️</div><div class="skill-name">React.js</div></div>
+      <div class="skill-tag-24BCE2189 fade-in"><div class="skill-icon">☕</div><div class="skill-name">Java</div></div>
+      <div class="skill-tag-24BCE2189 fade-in"><div class="skill-icon">🐍</div><div class="skill-name">Python</div></div>
+      <div class="skill-tag-24BCE2189 fade-in"><div class="skill-icon">🗄️</div><div class="skill-name">SQL</div></div>
+      <div class="skill-tag-24BCE2189 fade-in"><div class="skill-icon">📦</div><div class="skill-name">Git</div></div>
+      <div class="skill-tag-24BCE2189 fade-in"><div class="skill-icon">🔧</div><div class="skill-name">VS Code</div></div>
+      <div class="skill-tag-24BCE2189 fade-in"><div class="skill-icon">🐧</div><div class="skill-name">Linux</div></div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="psection" id="projects">
+    <div class="psection-label">Projects</div>
+    <h2 class="psection-title">What I've Built</h2>
+    <div class="projects-grid-24BCE2189">
+      <div class="project-card-suyash fade-in">
+        <div class="project-emoji">🎬</div>
+        <div class="project-title">WatchFlix</div>
+        <div class="project-desc">A movie and anime watchlist tracker built with React. Browse, search, filter, rate, and track your watching progress with a cinematic dark UI.</div>
+        <div class="project-tags">
+          <span class="project-tag">React</span>
+          <span class="project-tag">JavaScript</span>
+          <span class="project-tag">CSS3</span>
+        </div>
+      </div>
+      <div class="project-card-suyash fade-in">
+        <div class="project-emoji">📝</div>
+        <div class="project-title">Task Manager App</div>
+        <div class="project-desc">A full-stack to-do application with categories, priorities, and deadline tracking. Built as a learning project for understanding CRUD operations.</div>
+        <div class="project-tags">
+          <span class="project-tag">Java</span>
+          <span class="project-tag">Spring Boot</span>
+          <span class="project-tag">MySQL</span>
+        </div>
+      </div>
+      <div class="project-card-suyash fade-in">
+        <div class="project-emoji">🌦️</div>
+        <div class="project-title">Weather Dashboard</div>
+        <div class="project-desc">A clean weather app that displays real-time forecasts with animated weather icons and location search using public weather APIs.</div>
+        <div class="project-tags">
+          <span class="project-tag">HTML</span>
+          <span class="project-tag">CSS</span>
+          <span class="project-tag">API</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="psection" id="contact">
+    <div class="psection-label">Contact</div>
+    <h2 class="psection-title">Let's Connect</h2>
+    <div class="contact-grid-suyash">
+      <a href="/cdn-cgi/l/email-protection#611214180012094f53550302045350595821170815001112151405040f154f00024f080f" class="contact-card-24BCE2189">
+        <div class="contact-icon" style="background: rgba(230,57,70,0.12); color: var(--red);">📧</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value"><span class="__cf_email__" data-cfemail="205355594153480e121442434512111819605649540e41430e494e">[email&#160;protected]</span></div>
+        </div>
+      </a>
+      <a href="https://github.com/suyash24bce2189" target="_blank" class="contact-card-24BCE2189">
+        <div class="contact-icon" style="background: rgba(155,93,229,0.12); color: var(--purple);">💻</div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">github.com/suyash</div>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/suyash24bce2189" target="_blank" class="contact-card-24BCE2189">
+        <div class="contact-icon" style="background: rgba(17,138,178,0.12); color: var(--blue);">🔗</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">linkedin.com/in/suyash</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pfooter-suyash">
+    <p class="pfooter-text">Designed & Built by <strong>Suyash</strong> © 2026</p>
+    <p class="pfooter-reg">24BCE2189 | BCSE203E Web Programming | VIT Vellore</p>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // === Portfolio JS by Suyash 24BCE2189 ===
+    // Smooth scroll for nav links
+    document.querySelectorAll('.pnav-links a[href^="#"]').forEach(function(anchor_Suyash_24BCE2189) {
+      anchor_Suyash_24BCE2189.addEventListener('click', function(e_24BCE2189) {
+        e_24BCE2189.preventDefault();
+        const target_Suyash = document.querySelector(this.getAttribute('href'));
+        if (target_Suyash) {
+          target_Suyash.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Intersection Observer for fade-in
+    const observer_24BCE2189 = new IntersectionObserver(function(entries_Suyash) {
+      entries_Suyash.forEach(function(entry_24BCE2189) {
+        if (entry_24BCE2189.isIntersecting) {
+          entry_24BCE2189.target.style.animationPlayState = 'running';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorA
